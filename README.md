@@ -14,7 +14,7 @@ Install GitLab CE and optionally create groups and users.
 roles:
   - name: dotknewt.ludus_gitlab_ce
     src: https://github.com/dotknewt/ludus_gitlab_ce
-    version: 2.0.1
+    version: 2.0.2
 collections:
   - name: community.general
 ```
