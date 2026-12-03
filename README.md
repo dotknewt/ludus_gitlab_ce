@@ -191,6 +191,6 @@ process arguments.
 
 ## License and attribution
 
-This role was created by [Cyblex Consulting](https://github.com/Cyblex-Consulting), for [Ludus](https://ludus.cloud/).
+Adapted from Cyblex Consultings [ludus-gitlab-ce](https://github.com/Cyblex-Consulting/ludus-gitlab-ce) for [Ludus](https://ludus.cloud/).
 
 Licensed under AGPL-3.0-or-later; see LICENSE.
