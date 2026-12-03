@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: linux_gitlab_ce
+  role_name: ludus_gitlab_ce
   author: dotknewt
   description: Install GitLab CE and optionally create groups and users.
   license: AGPL-3.0-or-later

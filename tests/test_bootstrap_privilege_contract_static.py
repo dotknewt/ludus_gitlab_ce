@@ -14,7 +14,7 @@ ROLE = Path(__file__).parents[1]
 TASKS = ROLE / "tasks" / "bootstrap.yml"
 WRAPPER = ROLE / "files" / "bootstrap_api_token.rb"
 RAILS_HELPER = ROLE / "files" / "bootstrap_api_token_rails.rb"
-TOKEN_FILE = "{{ ludus_gitlab.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
+TOKEN_FILE = "{{ ludus_gitlab_ce.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
 DEST = "/usr/local/sbin/ludus-gitlab-bootstrap-api-token.rb"
 RAILS_DEST = "/usr/local/sbin/ludus-gitlab-bootstrap-api-token-rails.rb"
 
@@ -151,7 +151,7 @@ class BootstrapPrivilegeSplitStatic(unittest.TestCase):
         self.assertLessEqual(rails_categories, wrapper_categories)
         self.assertEqual(wrapper_categories, task_categories)
         self.assertIn("default('unknown', true)", task_source)
-        self.assertNotIn("linux_gitlab_ce_bootstrap_result.stderr }}", task_source)
+        self.assertNotIn("ludus_gitlab_ce_bootstrap_result.stderr }}", task_source)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 ---
 - name: (GITLAB-CE) Create protected bootstrap credential directory
   ansible.builtin.file:
-    path: "{{ ludus_gitlab.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') | dirname }}"
+    path: "{{ ludus_gitlab_ce.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') | dirname }}"
     state: directory
     owner: root
     group: root
@@ -28,18 +28,18 @@
     argv:
       - /opt/gitlab/embedded/bin/ruby
       - /usr/local/sbin/ludus-gitlab-bootstrap-api-token.rb
-      - "{{ ludus_gitlab.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
+      - "{{ ludus_gitlab_ce.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
   become: true
   no_log: true
   changed_when: false
   failed_when: false
-  register: linux_gitlab_ce_bootstrap_result
+  register: ludus_gitlab_ce_bootstrap_result
 
 - name: (GITLAB-CE) Report bootstrap credential recovery requirement
   ansible.builtin.fail:
     msg: >-
       GitLab bootstrap credential setup failed
-      ({{ (linux_gitlab_ce_bootstrap_result.stderr
+      ({{ (ludus_gitlab_ce_bootstrap_result.stderr
       | regex_findall('^LUDUS_BOOTSTRAP_ERROR ([a-z_]+)$')
       | select('in', [
           'arguments', 'not_root', 'unsafe_path', 'invalid_credential_file',
@@ -50,4 +50,4 @@
         ]) | list | first) | default('unknown', true) }}). Check that the persisted root-owned 0600
       credential is valid and unexpired. If it is missing or invalid, restore the credential
       or perform explicit operator recovery; this role will not rotate or delete PATs.
-  when: linux_gitlab_ce_bootstrap_result.rc != 0
+  when: ludus_gitlab_ce_bootstrap_result.rc != 0
