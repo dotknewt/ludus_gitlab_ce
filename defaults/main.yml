@@ -1,5 +1,5 @@
 ---
-ludus_gitlab_ce:
+ludus_gitlab_ce_settings:
   bootstrap:
     enabled: false
     token_file: /var/lib/ludus/gitlab/bootstrap-api-token

@@ -42,15 +42,15 @@
     api_token: "token-ansible-for-ludus"
     name: "{{ ludus_gitlab_ce_group.name }}"
     state: present
-  loop: "{{ ludus_gitlab_ce.groups }}"
+  loop: "{{ ludus_gitlab_ce_settings.groups }}"
   loop_control:
     loop_var: ludus_gitlab_ce_group
-  when: ludus_gitlab_ce.groups is defined
+  when: ludus_gitlab_ce_settings.groups is defined
 
 - name: Pause for 10 seconds
   ansible.builtin.pause:
     seconds: 10
-  when: ludus_gitlab_ce.groups is defined
+  when: ludus_gitlab_ce_settings.groups is defined
 
 # Users
 
@@ -67,16 +67,16 @@
     access_level: "{{ ludus_gitlab_ce_user.access_level }}"
     confirm: false
     state: present
-  loop: "{{ ludus_gitlab_ce.users }}"
+  loop: "{{ ludus_gitlab_ce_settings.users }}"
   loop_control:
     loop_var: ludus_gitlab_ce_user
-  when: ludus_gitlab_ce.users is defined
+  when: ludus_gitlab_ce_settings.users is defined
 
 - name: Unset password expiration for users with gitlab-rails
   ansible.builtin.command: >-
     gitlab-rails runner "user = User.find_by_username('{{ ludus_gitlab_ce_user.name }}'); user.password_expires_at = Time.now + 86400; user.save!"
   changed_when: true
-  loop: "{{ ludus_gitlab_ce.users }}"
+  loop: "{{ ludus_gitlab_ce_settings.users }}"
   loop_control:
     loop_var: ludus_gitlab_ce_user
-  when: ludus_gitlab_ce.users is defined
+  when: ludus_gitlab_ce_settings.users is defined

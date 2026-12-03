@@ -14,7 +14,7 @@ Install GitLab CE and optionally create groups and users.
 roles:
   - name: dotknewt.ludus_gitlab_ce
     src: https://github.com/dotknewt/ludus_gitlab_ce
-    version: 2.0.0
+    version: 2.0.1
 collections:
   - name: community.general
 ```
@@ -25,22 +25,23 @@ collections:
 roles:
   - dotknewt.ludus_gitlab_ce
 role_vars:
-  ludus_gitlab_ce: {"bootstrap": {"enabled": false, "token_file": "/var/lib/ludus/gitlab/bootstrap-api-token"}, "smtp": "127.0.0.1", "url": "http://localhost:8080", "email_from": "gitlab@example.com", "displayname": "gitlab", "replyto": "no-reply@example.com", "emailroot": "admin@example.com"}
+  ludus_gitlab_ce_settings: {"bootstrap": {"enabled": false, "token_file": "/var/lib/ludus/gitlab/bootstrap-api-token"}, "smtp": "127.0.0.1", "url": "http://localhost:8080", "email_from": "gitlab@example.com", "displayname": "gitlab", "replyto": "no-reply@example.com", "emailroot": "admin@example.com"}
 ```
 
 ## Variables
 
 | Name | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `ludus_gitlab_ce` | dict | `{"bootstrap": {"enabled": false, "token_file": "/var/lib/ludus/gitlab/bootstrap-api-token"}, "smtp": "127.0.0.1", "url": "http://localhost:8080", "email_from": "gitlab@example.com", "displayname": "gitlab", "replyto": "no-reply@example.com", "emailroot": "admin@example.com"}` | no | GitLab CE installation, mail, content, and delegated bootstrap settings. |
+| `ludus_gitlab_ce_settings` | dict | `{"bootstrap": {"enabled": false, "token_file": "/var/lib/ludus/gitlab/bootstrap-api-token"}, "smtp": "127.0.0.1", "url": "http://localhost:8080", "email_from": "gitlab@example.com", "displayname": "gitlab", "replyto": "no-reply@example.com", "emailroot": "admin@example.com"}` | no | GitLab CE installation, mail, content, and delegated bootstrap settings. |
 
 <!-- END ROLE STANDARD -->
 
 ## Additional information
 
-This 2.0.0 release renames the legacy role identity `linux_gitlab_ce` to
+This 2.0 line renames the legacy role identity `linux_gitlab_ce` to
 `ludus_gitlab_ce` and the public variable `ludus_gitlab` to
-`ludus_gitlab_ce`.
+`ludus_gitlab_ce_settings`. Release 2.0.0 briefly named the variable
+`ludus_gitlab_ce`; 2.0.1 corrects it to carry the role prefix.
 
 The role performs the following actions:
 - Setup a repository for GitLab
@@ -49,9 +50,9 @@ The role performs the following actions:
 - Optionnaly, can create arbitrary groups and users
 - Optionally, creates a dedicated, scoped API credential for explicitly delegated automation
 
-### `ludus_gitlab_ce` keys
+### `ludus_gitlab_ce_settings` keys
 
-The `ludus_gitlab_ce` mapping contains these keys:
+The `ludus_gitlab_ce_settings` mapping contains these keys:
 
 - `url`: URL where the instance will be exposed.
 - `displayname`: Name of the instance.
@@ -69,25 +70,25 @@ The `ludus_gitlab_ce` mapping contains these keys:
   protected output path.
 
 The default values are shown in the generated block. Overriding
-`ludus_gitlab_ce` replaces the whole dictionary, so retain any default keys that
+`ludus_gitlab_ce_settings` replaces the whole dictionary, so retain any default keys that
 should continue to apply.
 
 ### Optional configuration
 
 By default, the latest version is installed. The following fragment must be
-merged into the complete `ludus_gitlab_ce` mapping; keep the first-install keys
+merged into the complete `ludus_gitlab_ce_settings` mapping; keep the first-install keys
 `url`, `displayname`, `smtp`, `email_from`, `replyto`, and `emailroot` when
-merging it. Define `ludus_gitlab_ce.version` with the value in the range if you
+merging it. Define `ludus_gitlab_ce_settings.version` with the value in the range if you
 need a specific version.
 
 ```yaml
-ludus_gitlab_ce:
+ludus_gitlab_ce_settings:
   version: 16.7.0
 ```
 
-Groups and users are optionally configured in `ludus_gitlab_ce.groups` and
-`ludus_gitlab_ce.users`. The following fragment must be merged into the complete
-`ludus_gitlab_ce` mapping; keep the first-install keys `url`, `displayname`,
+Groups and users are optionally configured in `ludus_gitlab_ce_settings.groups` and
+`ludus_gitlab_ce_settings.users`. The following fragment must be merged into the complete
+`ludus_gitlab_ce_settings` mapping; keep the first-install keys `url`, `displayname`,
 `smtp`, `email_from`, `replyto`, and `emailroot` when merging it.
 
 The `url`, `displayname`, `smtp`, `email_from`, `replyto`, `emailroot`, and
@@ -96,7 +97,7 @@ when their lists are defined. Bootstrap credential settings are independent of
 group and user configuration.
 
 ```yaml
-ludus_gitlab_ce:
+ludus_gitlab_ce_settings:
   groups:
     - name: MyGroup
   users:
@@ -113,13 +114,13 @@ ludus_gitlab_ce:
 Credential creation is opt-in and independent of group/user configuration. Defaults are:
 
 ```yaml
-ludus_gitlab_ce:
+ludus_gitlab_ce_settings:
   bootstrap:
     enabled: false
     token_file: /var/lib/ludus/gitlab/bootstrap-api-token
 ```
 
-Set `ludus_gitlab_ce.bootstrap.enabled: true` to create or validate a dedicated GitLab root PAT
+Set `ludus_gitlab_ce_settings.bootstrap.enabled: true` to create or validate a dedicated GitLab root PAT
 with only the `api` and `create_runner` scopes. The PAT expires after 365 days. The file path
 is an input and defaults to the path above; it must be delegated explicitly to a trusted runner
 host as a root-owned mode-0600 file. Transfer the secret over an approved secret channel--do not
@@ -162,7 +163,7 @@ process arguments.
     roles:
       - dotknewt.ludus_gitlab_ce
     role_vars:
-      ludus_gitlab_ce:
+      ludus_gitlab_ce_settings:
         version: 16.7.0
         smtp: 1.2.3.4
         email_from: gitlab@myrange.corp

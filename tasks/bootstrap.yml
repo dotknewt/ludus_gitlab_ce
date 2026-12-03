@@ -1,7 +1,7 @@
 ---
 - name: (GITLAB-CE) Create protected bootstrap credential directory
   ansible.builtin.file:
-    path: "{{ ludus_gitlab_ce.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') | dirname }}"
+    path: "{{ ludus_gitlab_ce_settings.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') | dirname }}"
     state: directory
     owner: root
     group: root
@@ -28,7 +28,7 @@
     argv:
       - /opt/gitlab/embedded/bin/ruby
       - /usr/local/sbin/ludus-gitlab-bootstrap-api-token.rb
-      - "{{ ludus_gitlab_ce.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
+      - "{{ ludus_gitlab_ce_settings.bootstrap.token_file | default('/var/lib/ludus/gitlab/bootstrap-api-token') }}"
   become: true
   no_log: true
   changed_when: false
